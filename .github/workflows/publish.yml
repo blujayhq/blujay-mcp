@@ -28,17 +28,27 @@ jobs:
           test "$(node -p 'require("./package.json").mcpName')" = "$(node -p 'require("./server.json").name')"
       - run: npm ci
       - run: npm test
-      - run: npm publish --provenance --access public
+      # A rerun after npm already has this version skips straight to the Registry
+      # listing (npm refuses to publish the same version twice).
+      - name: Publish to npm unless this version is already there
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          if [ "$(npm view "blujay-mcp@$v" version --prefer-online 2>/dev/null)" = "$v" ]; then
+            echo "blujay-mcp@$v is already on npm; skipping npm publish"
+          else
+            npm publish --provenance --access public
+          fi
 
       # MCP Registry listing
       - name: Wait until npm serves the new version
         run: |
           v="${GITHUB_REF_NAME#v}"
-          for i in $(seq 1 30); do
+          # npm usually serves a new version in about 1.5 minutes; 1.0.5 took 5.
+          for i in $(seq 1 90); do
             [ "$(npm view "blujay-mcp@$v" mcpName --prefer-online 2>/dev/null)" = "io.github.blujayhq/blujay-mcp" ] && exit 0
             sleep 10
           done
-          echo "npm did not serve blujay-mcp@$v within 5 minutes" >&2
+          echo "npm did not serve blujay-mcp@$v within 15 minutes" >&2
           exit 1
       - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
       - name: Download and verify mcp-publisher
