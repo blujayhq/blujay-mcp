@@ -9,6 +9,12 @@
     "source": "github"
   },
   "version": "1.0.5",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.blujay.io/mcp"
+    }
+  ],
   "packages": [
     {
       "registryType": "npm",

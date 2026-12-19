@@ -24,7 +24,9 @@ Let Claude, Cursor, VS Code and other AI assistants work with your [Blujay](http
 
 ## Setup
 
-You need Node.js 20 or later and a Blujay API key from the **API** tab in Blujay.
+> **Prefer no-install OAuth?** You can also connect Claude (web, mobile, Desktop), ChatGPT, Claude Code, Cursor or VS Code directly to Blujay's hosted remote MCP server at `https://api.blujay.io/mcp` without Node.js or an API key. See [docs.blujay.io/mcp-server](https://docs.blujay.io/mcp-server) to compare hosted vs. local.
+
+To run this local package, you need Node.js 20 or later and a Blujay API key from the **API** tab in Blujay.
 
 [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en-US/install-mcp?name=blujay&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImJsdWpheS1tY3AiXSwiZW52Ijp7IkJMVUpBWV9BUElfS0VZIjoiYmx1X3lvdXJfYXBpX2tleSJ9fQ==)
 [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Blujay-0098FF?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=blujay&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22blujay-mcp%22%5D%2C%22env%22%3A%7B%22BLUJAY_API_KEY%22%3A%22blu_your_api_key%22%7D%7D)
